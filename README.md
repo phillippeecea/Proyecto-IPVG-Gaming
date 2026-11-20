@@ -20,4 +20,4 @@ Este proyecto fue desarrollado utilizando tecnologías web nativas ligeras y de 
 
 HTML5: Estructura semántica moderna de la plataforma.
 CSS3: Estilos personalizados, diseño adaptable (Grid/Flexbox) y efectos visuales oscuros.
-JavaScript (Vanilla):** Lógica interactiva para la apertura de modales, gestión dinámica de formularios y confirmaciones de inscripción.
+JavaScript (Vanilla):Lógica interactiva para la apertura de modales, gestión dinámica de formularios y confirmaciones de inscripción.
