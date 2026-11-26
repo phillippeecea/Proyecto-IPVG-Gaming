@@ -4,90 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IPVG Gaming Biobío — eSports IPVG</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #0b0f19;
             color: #e2e8f0;
             line-height: 1.6;
         }
-
-        /* Barra de navegación */
-        header {
-            background-color: #111827;
-            padding: 16px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #deee06;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid #deee06;
+            outline-offset: 2px;
         }
-
+        .navbar-ipvg {
+            background-color: #111827;
+            padding: 12px 24px;
+            border-bottom: 2px solid #deee06;
+        }
         .logo {
             display: flex;
             align-items: center;
             gap: 12px;
-            font-size: 1.4rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: #ffffff;
             text-decoration: none;
             letter-spacing: 1px;
         }
-
-        .logo img {
-            height: 55px;
-            width: auto;
-        }
-
-        .logo span {
-            color: #06b8ee;
-        }
-    
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            margin-left: 24px;
+        .logo img { height: 48px; width: auto; }
+        .logo span { color: #38bdf8; }
+        .navbar-ipvg .nav-link {
+            color: #e2e8f0;
             font-weight: 500;
-            transition: color 0.2s;
+            padding: 6px 12px !important;
         }
-
-        nav a:hover {
+        .navbar-ipvg .nav-link:hover, .navbar-ipvg .nav-link:focus {
             color: #deee06;
         }
-
         .btn-nav {
             background-color: #deee06;
             color: #0b0f19 !important;
-            padding: 8px 18px;
+            padding: 8px 18px !important;
             border-radius: 6px;
             font-weight: bold !important;
             cursor: pointer;
         }
-
-        .btn-nav:hover {
-            background-color: #deee06;
+        .btn-nav:hover, .btn-primary-ipvg:hover {
+            background-color: #e8f63b;
+            color: #0b0f19;
         }
-
-        /* Hero con imagen de fondo */
         .hero {
-            background: linear-gradient(rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.92)),
-                        url('https://img.redbull.com/images/c_crop,x_425,y_0,h_2560,w_3414/c_fill,w_800,h_602/q_auto,f_auto/redbullcom/2024/8/2/orrrpd78i9g6o18xzs0m/red-bull-home-ground-2023-jugador') center/cover no-repeat;
+            background: linear-gradient(rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.92)), url('https://img.redbull.com/images/c_crop,x_425,y_0,h_2560,w_3414/c_fill,w_800,h_602/q_auto,f_auto/redbullcom/2024/8/2/orrrpd78i9g6o18xzs0m/red-bull-home-ground-2023-jugador') center/cover no-repeat;
             text-align: center;
-            padding: 100px 20px;
+            padding: 90px 20px;
             border-bottom: 1px solid #1e293b;
         }
-
         .badge-top {
             display: inline-block;
-            background-color: rgba(14, 165, 233, 0.15);
+            background-color: rgba(14, 165, 233, 0.16);
             border: 1px solid #deee06;
             color: #deee06;
             padding: 5px 14px;
@@ -96,433 +71,595 @@
             font-weight: 600;
             margin-bottom: 18px;
         }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            color: #ffffff;
-            margin-bottom: 16px;
-        }
-
-        .hero p {
-            color: #cbd5e1;
-            max-width: 650px;
-            margin: 0 auto 30px;
-            font-size: 1.1rem;
-        }
-
-        .btn-primary {
+        .hero h1 { font-size: 2.6rem; color: #ffffff; margin-bottom: 16px; }
+        .hero p { color: #e2e8f0; max-width: 650px; margin: 0 auto 28px; font-size: 1.08rem; }
+        .btn-primary-ipvg {
             display: inline-block;
             background-color: #deee06;
             color: #0b0f19;
-            padding: 12px 28px;
+            padding: 12px 26px;
             border-radius: 6px;
             text-decoration: none;
             font-weight: bold;
-            margin-right: 10px;
-            transition: transform 0.2s, background-color 0.2s;
+            border: 0;
+            cursor: pointer;
         }
-
-        .btn-primary:hover {
-            background-color: #deee06;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
+        .btn-secondary-ipvg {
             display: inline-block;
             background-color: #1e293b;
             color: #ffffff;
-            border: 1px solid #334155;
-            padding: 12px 28px;
+            border: 1px solid #475569;
+            padding: 12px 26px;
             border-radius: 6px;
             text-decoration: none;
             font-weight: bold;
             cursor: pointer;
         }
-
-        .btn-secondary:hover {
-            border-color: #deee06;
-        }
-
-        /* Contenedor principal */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-
+        .btn-secondary-ipvg:hover { border-color: #deee06; color: #ffffff; }
+        .section-ipvg { max-width: 1140px; margin: 0 auto; padding: 56px 20px; }
         h2 {
-            font-size: 1.8rem;
-            margin-bottom: 28px;
+            font-size: 1.75rem;
+            margin-bottom: 16px;
             border-left: 5px solid #deee06;
             padding-left: 14px;
             color: #ffffff;
         }
-
-        /* Tarjetas con imágenes */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
+        .section-intro { color: #cbd5e1; margin-bottom: 24px; padding-left: 19px; }
+        .card-ipvg {
             background-color: #111827;
             border: 1px solid #1e293b;
             border-radius: 10px;
             overflow: hidden;
-            transition: transform 0.2s, border-color 0.2s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: #deee06;
-        }
-
-        .card img {
-            width: 100%;
-            height: 185px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .card-body {
-            padding: 20px;
-        }
-
-        .card-body h3 {
-            font-size: 1.25rem;
-            margin-bottom: 8px;
-            color: #ffffff;
-        }
-
-        .card-body p {
-            font-size: 0.95rem;
-            color: #94a3b8;
-            margin-bottom: 16px;
-        }
-
+        .card-ipvg:hover { border-color: #deee06; }
+        .card-ipvg img { width: 100%; height: 185px; object-fit: cover; display: block; }
+        .card-body-ipvg { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+        .card-body-ipvg h3 { font-size: 1.25rem; margin-bottom: 8px; color: #ffffff; }
+        .card-body-ipvg p { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 14px; }
         .status {
             display: inline-block;
+            align-self: flex-start;
             font-size: 0.8rem;
             font-weight: bold;
             padding: 4px 12px;
             border-radius: 4px;
+            margin-bottom: 12px;
         }
-
-        .status.open {
-            background-color: rgba(16, 185, 129, 0.2);
-            color: #34d399;
-            cursor: pointer;
+        .status.open { background-color: rgba(16, 185, 129, 0.2); color: #34d399; cursor: pointer; }
+        .status.open:hover { background-color: rgba(16, 185, 129, 0.35); }
+        .detalles {
+            color: #e2e8f0;
+            font-size: 0.92rem;
+            border-top: 1px solid #1e293b;
+            padding-top: 12px;
+            margin-top: auto;
         }
-
-        .status.open:hover {
-            background-color: rgba(16, 185, 129, 0.35);
-        }
-
-        .status.soon {
-            background-color: rgba(245, 158, 11, 0.2);
-            color: #fbbf24;
-        }
-
-        /* Footer */
+        .detalles p { margin: 5px 0; }
         footer {
             background-color: #111827;
             text-align: center;
             padding: 25px;
             border-top: 1px solid #1e293b;
-            color: #64748b;
+            color: #cbd5e1;
             font-size: 0.9rem;
         }
-
-        /* Estilos de Ventanas Modales (Inscripción y Reglamento) */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background-color: rgba(0, 0, 0, 0.8);
-            z-index: 200;
+            background-color: rgba(0, 0, 0, 0.82);
+            z-index: 1050;
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
+        .modal-overlay.active { display: flex; }
         .modal-box {
             background-color: #111827;
             border: 1px solid #deee06;
             border-radius: 10px;
-            max-width: 550px;
+            max-width: 600px;
             width: 100%;
             max-height: 85vh;
             overflow-y: auto;
             padding: 28px;
             position: relative;
         }
-
         .modal-close {
             position: absolute;
             top: 16px;
             right: 20px;
             background: none;
             border: none;
-            color: #94a3b8;
+            color: #e2e8f0;
             font-size: 1.5rem;
             cursor: pointer;
         }
-
-        .modal-close:hover {
-            color: #ffffff;
-        }
-
+        .modal-close:hover { color: #deee06; }
         .modal-box h3 {
             color: #ffffff;
             font-size: 1.4rem;
             margin-bottom: 16px;
             border-left: 4px solid #deee06;
             padding-left: 10px;
+            padding-right: 25px;
         }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            margin-bottom: 5px;
-        }
-
-        .form-group input,
-        .form-group select {
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.9rem; color: #f1f5f9; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
             width: 100%;
             padding: 10px;
             background-color: #1e293b;
-            border: 1px solid #334155;
+            border: 1px solid #475569;
             border-radius: 6px;
             color: #ffffff;
             font-size: 0.95rem;
+            font-family: inherit;
         }
-
-        .form-group input:focus,
-        .form-group select:focus {
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             outline: none;
             border-color: #deee06;
+            background-color: #1e293b;
+            color: #ffffff;
         }
-
-        .reglas-lista {
-            list-style: none;
-            color: #cbd5e1;
-            font-size: 0.92rem;
-        }
-
-        .reglas-lista li {
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #1e293b;
-        }
-
-        .reglas-lista strong {
-            color: #38bdf8;
-            display: block;
-            margin-bottom: 3px;
-        }
-
+        .reglas-lista { list-style: none; color: #e2e8f0; font-size: 0.92rem; padding-left: 0; }
+        .reglas-lista li { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
+        .reglas-lista strong { color: #38bdf8; display: block; margin-bottom: 3px; }
         .mensaje-exito {
             display: none;
-            background-color: rgba(16, 185, 129, 0.15);
+            background-color: rgba(16, 185, 129, 0.16);
             border: 1px solid #10b981;
-            color: #34d399;
+            color: #6ee7b7;
             padding: 15px;
             border-radius: 6px;
             margin-top: 15px;
             text-align: center;
         }
+        .inbox-item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+        .inbox-item strong { color: #deee06; }
+        .inbox-item small { color: #cbd5e1; display: block; margin-top: 5px; }
+        .hidden { display: none; }
+        @media (max-width: 576px) {
+            .hero { padding: 68px 16px; }
+            .hero h1 { font-size: 1.95rem; }
+            .logo { font-size: 1.05rem; }
+            .logo img { height: 40px; }
+        }
     </style>
 </head>
 <body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-ipvg sticky-top" aria-label="Navegación principal">
+        <div class="container-fluid px-0">
+            <a href="#" class="logo navbar-brand m-0">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Logotipo_Instituto_Profesional_Virginio_G%C3%B3mez.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logotipo institucional del Instituto Profesional Virginio Gómez">
+                <span>IPVG GAMING <span>BIOBÍO</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="menuPrincipal">
+                <ul class="navbar-nav align-items-lg-center gap-2 gap-lg-3 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#torneos">Torneos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#equipos">Equipos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ranking">Ranking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#consultas" onclick="abrirModal('modalConsultas'); return false;">Consultas</a></li>
+                    <li class="nav-item"><a href="#inscripcion" class="nav-link btn-nav text-center" onclick="abrirModal('modalInscripcion'); return false;">Inscribirse</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-    <header>
-        <a href="#" class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Logotipo_Instituto_Profesional_Virginio_G%C3%B3mez.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logo IPVG">IPVG GAMING <span>BIOBÍO</span></a>
-        <nav>
-            <a href="#torneos">Torneos</a>
-            <a href="#equipos">Equipos</a>
-            <a href="#ranking">Ranking</a>
-            <a href="#inscripcion" class="btn-nav" onclick="abrirModal('modalInscripcion'); return false;">Inscribirse</a>
-        </nav>
-    </header>
-
-    <!-- Banner Principal con Imagen -->
-    <section class="hero">
+    <header class="hero">
         <span class="badge-top">Plataforma Oficial eSports • IPVG</span>
         <h1>Domina el competitivo en IPVG Gaming Biobío</h1>
         <p>Compite en los torneos universitarios más intensos de la Región del Biobío. Forma tu equipo, escala en el ranking y representa a tu sede.</p>
-        <a href="#torneos" class="btn-primary">Ver Torneos</a>
-        <a href="#reglas" class="btn-secondary" onclick="abrirModal('modalReglamento'); return false;">Reglamento</a>
-    </section>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="#torneos" class="btn-primary-ipvg">Ver Torneos</a>
+            <a href="#reglas" class="btn-secondary-ipvg" onclick="abrirModal('modalReglamento'); return false;">Reglamento</a>
+        </div>
+    </header>
 
-    <!-- Sección de Torneos con Tarjetas e Imágenes -->
-    <main class="container" id="torneos">
-        <h2>Juegos Activos</h2>
-
-        <div class="grid">
-            <!-- Tarjeta 1 -->
-            <article class="card">
-                <img src="https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/campaigns/frames-win-games/valorant-core/geforce-fwg-varlorant-og-1200x630.jpg" alt="Torneo Valorant">
-                <div class="card-body">
-                    <h3>VALORANT</h3>
-                    <p>Modalidad 5v5 • Eliminación directa • Cupos limitados por sede.</p>
-                    <span class="status open" onclick="abrirInscripcionJuego('VALORANT')">Inscripciones Abiertas</span>
-                </div>
-            </article>
-
-            <!-- Tarjeta 2 -->
-            <article class="card">
-                <img src="https://cdn1.epicgames.com/offer/fn/FNBR_43-00_MSEE_KeyArt_FN_Logo_EGS_Launcher_Blade_2560x1440_2560x1440-b575b2bd2d0d4892b520b4262617de93" alt="Torneo Fortnite">
-                <div class="card-body">
-                    <h3>FORTNITE</h3>
-                    <p>Battle Royale • El mejor entre 80/50 • Recarga</p>
-                    <span class="status open" onclick="abrirInscripcionJuego('FORTNITE')">Inscripciones Abiertas</span>
-                </div>
-            </article>
-
-            <!-- Tarjeta 3 -->
-            <article class="card">
-                <img src="https://img.redbull.com/images/c_fill,g_auto,w_1200,h_630/f_auto,q_auto/redbullcom/2022/8/1/ksfga6rlx2ugfhjd9vnk/league-of-legends" alt="Torneo League of Legends">
-                <div class="card-body">
-                    <h3>LEAGUE OF LEGENDS</h3>
-                    <p>Grieta del Invocador 5v5 • Fase de grupos + Playoffs presenciales.</p>
-                    <span class="status open" onclick="abrirInscripcionJuego('LEAGUE OF LEGENDS')">Inscripciones Abiertas</span>
-                </div>
-            </article>
-
-            <!-- Tarjeta 4 -->
-            <article class="card">
-                <img src="https://image.api.playstation.com/vulcan/ap/rnd/202609/2115/15a0598111471efc38f4ff0fcf688f9fe3176a01c9c6c9b6.jpg" alt="Torneo EA Sports FC 27">
-                <div class="card-body">
-                    <h3>EA SPORTS FC 27</h3>
-                    <p>Torneo individual 1v1 • Fase clasificatoria online y gran final.</p>
-                    <span class="status soon">Próximamente</span>
-                </div>
-            </article>
+    <main class="section-ipvg" id="torneos">
+        <h2>Torneos y juegos disponibles</h2>
+        <p class="section-intro">Revisa la modalidad, fechas, horarios y premios de cada competencia antes de inscribirte.</p>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card-ipvg">
+                    <img src="https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/campaigns/frames-win-games/valorant-core/geforce-fwg-varlorant-og-1200x630.jpg" alt="Portada del torneo competitivo de Valorant 5v5">
+                    <div class="card-body-ipvg">
+                        <h3>VALORANT</h3>
+                        <p>Modalidad presencial 5v5 • Eliminación directa • Cupos limitados por sede.</p>
+                        <span class="status open" role="button" tabindex="0" onclick="abrirInscripcionJuego('VALORANT')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirInscripcionJuego('VALORANT');}">Inscripciones Abiertas</span>
+                        <div class="detalles"><p><b>Fecha:</b> 27 de noviembre de 2026</p><p><b>Hora:</b> 08:10 hrs.</p><p><b>Lugar:</b> Sede Concepción, Sala L302</p><p><b>Premio:</b> $150.000 para el equipo campeón</p></div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card-ipvg">
+                    <img src="https://cdn1.epicgames.com/offer/fn/FNBR_43-00_MSEE_KeyArt_FN_Logo_EGS_Launcher_Blade_2560x1440_2560x1440-b575b2bd2d0d4892b520b4262617de93" alt="Portada del torneo individual de Fortnite">
+                    <div class="card-body-ipvg">
+                        <h3>FORTNITE</h3>
+                        <p>Battle Royale / Recarga • Competencia individual • Sistema de puntos.</p>
+                        <span class="status open" role="button" tabindex="0" onclick="abrirInscripcionJuego('FORTNITE')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirInscripcionJuego('FORTNITE');}">Inscripciones Abiertas</span>
+                        <div class="detalles"><p><b>Fecha:</b> 27 de noviembre de 2026</p><p><b>Hora:</b> 11:10 hrs.</p><p><b>Lugar:</b> Sede Concepción, Sala L302</p><p><b>Premio:</b> $50.000 para el primer lugar</p></div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card-ipvg">
+                    <img src="https://img.redbull.com/images/c_fill,g_auto,w_1200,h_630/f_auto,q_auto/redbullcom/2022/8/1/ksfga6rlx2ugfhjd9vnk/league-of-legends" alt="Portada del torneo de League of Legends">
+                    <div class="card-body-ipvg">
+                        <h3>LEAGUE OF LEGENDS</h3>
+                        <p>Grieta del Invocador 5v5 • Fase de grupos + Playoffs presenciales.</p>
+                        <span class="status open" role="button" tabindex="0" onclick="abrirInscripcionJuego('LEAGUE OF LEGENDS')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirInscripcionJuego('LEAGUE OF LEGENDS');}">Inscripciones Abiertas</span>
+                        <div class="detalles"><p><b>Fecha:</b> 27 de noviembre de 2026</p><p><b>Hora:</b> 09:10 hrs.</p><p><b>Lugar:</b> Sede Concepción, Sala L302</p><p><b>Premio:</b> $150.000 para el equipo campeón</p></div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card-ipvg">
+                    <img src="https://image.api.playstation.com/vulcan/ap/rnd/202609/2115/15a0598111471efc38f4ff0fcf688f9fe3176a01c9c6c9b6.jpg" alt="Portada del torneo individual de EA Sports FC 27">
+                    <div class="card-body-ipvg">
+                        <h3>EA SPORTS FC 27</h3>
+                        <p>Torneo presencial individual 1v1 • Eliminación directa.</p>
+                        <span class="status open" role="button" tabindex="0" onclick="abrirInscripcionJuego('EA SPORTS FC 27')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirInscripcionJuego('EA SPORTS FC 27');}">Inscripciones Abiertas</span>
+                        <div class="detalles"><p><b>Fecha:</b> 27 de noviembre de 2026</p><p><b>Hora:</b> 12:10 hrs.</p><p><b>Lugar:</b> Sede Concepción, Sala L302</p><p><b>Premio:</b> $50.000 para el primer lugar</p></div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card-ipvg">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="Portada del torneo competitivo de Counter-Strike 2">
+                    <div class="card-body-ipvg">
+                        <h3>COUNTER-STRIKE 2</h3>
+                        <p>Modalidad presencial 5v5 • Fase de grupos + eliminación directa.</p>
+                        <span class="status open" role="button" tabindex="0" onclick="abrirInscripcionJuego('COUNTER-STRIKE 2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirInscripcionJuego('COUNTER-STRIKE 2');}">Inscripciones Abiertas</span>
+                        <div class="detalles"><p><b>Fecha:</b> 27 de noviembre de 2026</p><p><b>Hora:</b> 10:10 hrs.</p><p><b>Lugar:</b> Sede Concepción, Sala L302</p><p><b>Premio:</b> $150.000 para el equipo campeón</p></div>
+                    </div>
+                </article>
+            </div>
         </div>
     </main>
 
+    <section class="section-ipvg" id="equipos">
+        <h2>Inscripciones y participación</h2>
+        <p class="section-intro">Puedes registrar un equipo para torneos grupales o inscribirte como jugador individual en competencias 1v1.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-primary-ipvg" onclick="abrirModal('modalInscripcion')">Inscribir equipo o jugador</button>
+            <button type="button" class="btn-secondary-ipvg" onclick="abrirInscripcionesGuardadas()">Ver inscritos registrados</button>
+        </div>
+    </section>
+
+    <section class="section-ipvg" id="ranking">
+        <h2>Ranking y resultados</h2>
+        <p class="section-intro">Aquí se publicarán las posiciones, resultados y equipos clasificados después de cada jornada.</p>
+        <div class="card-ipvg">
+            <div class="card-body-ipvg">
+                <h3>Ranking en preparación</h3>
+                <p class="mb-0">Los resultados oficiales se actualizarán una vez disputados los torneos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-ipvg" id="consultas">
+        <h2>¿Tienes dudas?</h2>
+        <p class="section-intro">Envía una consulta sobre inscripciones, reglas, horarios o premios. También puedes revisar la bandeja de consultas guardadas en este navegador.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-primary-ipvg" onclick="abrirModal('modalConsultaNueva')">Enviar consulta</button>
+            <button type="button" class="btn-secondary-ipvg" onclick="abrirBandeja()">Ver bandeja de consultas</button>
+        </div>
+    </section>
+
+    <footer>© 2026 IPVG Gaming Biobío — Proyecto eSports universitario</footer>
+
     <!-- MODAL DE INSCRIPCIÓN -->
-    <div id="modalInscripcion" class="modal-overlay" onclick="cerrarSiEsFondo(event, 'modalInscripcion')">
+    <div id="modalInscripcion" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalInscripcion" onclick="cerrarSiEsFondo(event, 'modalInscripcion')">
         <div class="modal-box">
-            <button class="modal-close" onclick="cerrarModal('modalInscripcion')">&times;</button>
-            <h3>Formulario de Inscripción IPVG</h3>
+            <button type="button" class="modal-close" aria-label="Cerrar formulario de inscripción" onclick="cerrarModal('modalInscripcion')">&times;</button>
+            <h3 id="tituloModalInscripcion">Formulario de Inscripción IPVG</h3>
             <form id="formInscripcion" onsubmit="enviarInscripcion(event)">
                 <div class="form-group">
-                    <label for="juego">Juego</label>
+                    <label for="juego">Torneo / Juego</label>
                     <select id="juego" required>
                         <option value="VALORANT">VALORANT (5v5)</option>
-                        <option value="FORTNITE">FORTNITE (Recarga y Battle Royale)</option>
+                        <option value="FORTNITE">FORTNITE (individual)</option>
                         <option value="LEAGUE OF LEGENDS">LEAGUE OF LEGENDS (5v5)</option>
+                        <option value="EA SPORTS FC 27">EA SPORTS FC 27 (individual)</option>
+                        <option value="COUNTER-STRIKE 2">COUNTER-STRIKE 2 (5v5)</option>
                     </select>
                 </div>
-
-                 <div class="form-group">
-                    <label for="Institucion">Nombre de la institucion</label>
-                    <input type="text" id="equipo" placeholder="Ej: Instituto profesional Virginio Gomez" required>
-                </div>
-
                 <div class="form-group">
-                    <label for="equipo">Nombre del Equipo o Jugador</label>
-                    <input type="text" id="equipo" placeholder="Ej: Conce Gc" required>
+                    <label for="tipoParticipacion">Tipo de inscripción</label>
+                    <select id="tipoParticipacion" required onchange="actualizarCamposInscripcion()">
+                        <option value="equipo">Inscribir un equipo</option>
+                        <option value="individual">Inscribirme como jugador individual</option>
+                    </select>
                 </div>
-
                 <div class="form-group">
-                    <label for="capitan">Nombre Completo Capitán o Jugador </label>
-                    <input type="text" id="capitan" placeholder="Ej: Phillippee Cea" required>
+                    <label for="institucion">Nombre de la institución</label>
+                    <input type="text" id="institucion" placeholder="Ej: Instituto Profesional Virginio Gómez" required>
                 </div>
-
+                <div class="form-group" id="grupoEquipo">
+                    <label for="nombreEquipo">Nombre del equipo</label>
+                    <input type="text" id="nombreEquipo" placeholder="Ej: Conce Gaming">
+                </div>
                 <div class="form-group">
-                    <label for="correo">Correo Institucional</label>
-                    <input type="email" id="correo" placeholder="nombre@virginiogomez.cl" required>
+                    <label for="capitan">Nombre completo del capitán / jugador</label>
+                    <input type="text" id="capitan" placeholder="Nombre y apellido" required>
                 </div>
-
                 <div class="form-group">
-                    <label for="riotId">ID</label>
-                    <input type="text" id="riotId" placeholder="Ej: p7p0" required>
+                    <label for="correo">Correo institucional</label>
+                    <input type="email" id="correo" placeholder="nombre@virginiogomez.cl (o udec.cl, ucsc.cl, unab.cl, duoc.cl)" pattern="[a-zA-Z0-9._%+-]+@(virginiogomez|udec|ucsc|unab|duoc)\.cl" title="Debes ingresar un correo institucional terminado en @virginiogomez.cl, @udec.cl, @ucsc.cl, @unab.cl o @duoc.cl" required>
                 </div>
-
-                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; margin-top: 8px;">Confirmar Inscripción</button>
+                <div class="form-group">
+                    <label for="identificador">ID del juego / Nickname</label>
+                    <input type="text" id="identificador" placeholder="Ej: jugador#LAS" required>
+                </div>
+                <div class="form-group" id="grupoIntegrantes">
+                    <label for="integrantes">Integrantes del equipo (incluye jugadores y suplentes)</label>
+                    <textarea id="integrantes" placeholder="Escribe nombre e ID de cada integrante, uno por línea."></textarea>
+                </div>
+                <button type="submit" class="btn-primary-ipvg w-100 mt-2">Confirmar inscripción</button>
             </form>
-
-            <div id="mensajeExito" class="mensaje-exito"></div>
+            <div id="mensajeExito" class="mensaje-exito" role="status" aria-live="polite"></div>
         </div>
     </div>
 
-    <!-- MODAL DE REGLAMENTO OFICIAL -->
-    <div id="modalReglamento" class="modal-overlay" onclick="cerrarSiEsFondo(event, 'modalReglamento')">
+    <!-- MODAL DE INSCRITOS REGISTRADOS -->
+    <div id="modalInscritos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalInscritos" onclick="cerrarSiEsFondo(event, 'modalInscritos')">
         <div class="modal-box">
-            <button class="modal-close" onclick="cerrarModal('modalReglamento')">&times;</button>
-            <h3>Reglamento Oficial Torneo IPVG 2026</h3>
+            <button type="button" class="modal-close" aria-label="Cerrar inscritos registrados" onclick="cerrarModal('modalInscritos')">&times;</button>
+            <h3 id="tituloModalInscritos">Equipos y jugadores inscritos</h3>
+            <p style="color:#cbd5e1; margin-bottom:15px;">Registros guardados localmente en este navegador durante la sesión/demo.</p>
+            <div id="listaInscritos"></div>
+            <button type="button" class="btn-secondary-ipvg mt-2" onclick="limpiarInscritos()">Vaciar inscritos</button>
+        </div>
+    </div>
+
+    <!-- MODAL PARA NUEVA CONSULTA -->
+    <div id="modalConsultaNueva" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalConsultaNueva" onclick="cerrarSiEsFondo(event, 'modalConsultaNueva')">
+        <div class="modal-box">
+            <button type="button" class="modal-close" aria-label="Cerrar formulario de consulta" onclick="cerrarModal('modalConsultaNueva')">&times;</button>
+            <h3 id="tituloModalConsultaNueva">Enviar una consulta</h3>
+            <form id="formConsulta" onsubmit="enviarConsulta(event)">
+                <div class="form-group">
+                    <label for="nombreConsulta">Nombre</label>
+                    <input id="nombreConsulta" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="correoConsulta">Correo de contacto</label>
+                    <input id="correoConsulta" type="email" required placeholder="tu correo electrónico">
+                </div>
+                <div class="form-group">
+                    <label for="temaConsulta">Tema</label>
+                    <select id="temaConsulta" required>
+                        <option value="Inscripciones">Inscripciones</option>
+                        <option value="Fechas y horarios">Fechas y horarios</option>
+                        <option value="Premios">Premios</option>
+                        <option value="Reglamento">Reglamento</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensajeConsulta">Consulta</label>
+                    <textarea id="mensajeConsulta" required placeholder="Escribe aquí tu consulta..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary-ipvg w-100">Enviar consulta</button>
+            </form>
+            <div id="mensajeConsultaExito" class="mensaje-exito" role="status" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- BANDEJA LOCAL DE CONSULTAS -->
+    <div id="modalConsultas" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalConsultas" onclick="cerrarSiEsFondo(event, 'modalConsultas')">
+        <div class="modal-box">
+            <button type="button" class="modal-close" aria-label="Cerrar bandeja de consultas" onclick="cerrarModal('modalConsultas')">&times;</button>
+            <h3 id="tituloModalConsultas">Bandeja de consultas</h3>
+            <p style="color:#cbd5e1; margin-bottom:15px;">Consultas recibidas desde este navegador en esta demostración.</p>
+            <div id="listaConsultas"></div>
+            <button type="button" class="btn-secondary-ipvg mt-2" onclick="limpiarConsultas()">Vaciar bandeja</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE REGLAMENTO -->
+    <div id="modalReglamento" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalReglamento" onclick="cerrarSiEsFondo(event, 'modalReglamento')">
+        <div class="modal-box">
+            <button type="button" class="modal-close" aria-label="Cerrar reglamento" onclick="cerrarModal('modalReglamento')">&times;</button>
+            <h3 id="tituloModalReglamento">Reglamento Oficial Torneo IPVG 2026</h3>
             <ul class="reglas-lista">
-                <li>
-1.                     <strong>Requisitos de Participación
-</strong>
-                    Todos los integrantes titulares y suplentes deben ser alumnos vigentes
-                <li>
-                    <strong>2. Puntualidad</strong>
-                    Los equipos tienen un máximo de 10 minutos de tolerancia desde la hora oficial programada en el fixture. De no presentarse el equipo completo, se aplicará derrota 
-                </li>
-                <li>
-                    <strong>3. Formato por Disciplina</strong>
-                    <b>Valorant & LoL:</b> Partidas 5v5 en servidor LAS/Chile. Fase inicial Bo1 y semifinales/final Bo3.<br>
-                    <b>Fortnite:</b> Sala privada modo Recarga y Battle Royale, sistema de puntuación por posición y eliminaciones en 4 partidas.
-                </li>
-                <li>
-                    <strong>4. Conducta y Fair Play</strong>
-                    Está estrictamente prohibido el uso de software de terceros, exploits, smurfing.
-                <li>
-                    <strong>5. Pausas Técnicas</strong>
-                    Cada equipo dispone de hasta 2 pausas técnicas de 3 minutos por mapa en caso de desconexión o fallos de hardware comprobables.
-                </li>
+                <li><strong>1. Requisitos de participación</strong>Todos los integrantes titulares y suplentes deben ser alumnos vigentes.</li>
+                <li><strong>2. Puntualidad</strong>Los equipos tienen un máximo de 10 minutos de tolerancia desde la hora oficial programada en el fixture. De no presentarse el equipo completo, se aplicará derrota.</li>
+                <li><strong>3. Formato por disciplina</strong><b>Valorant, LoL y CS2:</b> Partidas 5v5. <b>Fortnite y EA SPORTS FC:</b> modalidad individual. El formato definitivo se informará en cada torneo.</li>
+                <li><strong>4. Conducta y Fair Play</strong>Está prohibido el uso de software de terceros, exploits o smurfing.</li>
+                <li><strong>5. Pausas técnicas</strong>Cada equipo dispone de hasta 2 pausas técnicas de 3 minutos por mapa en caso de desconexión o fallos de hardware comprobables.</li>
             </ul>
         </div>
     </div>
 
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        function abrirModal(id) {
-            document.getElementById(id).classList.add('active');
-        }
+        const CORREO_ADMIN = "TU_CORREO_GMAIL@gmail.com";
 
-        function cerrarModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
+        function abrirModal(id) { document.getElementById(id).classList.add('active'); }
+        function cerrarModal(id) { document.getElementById(id).classList.remove('active'); }
+        function cerrarSiEsFondo(event, id) { if (event.target.id === id) cerrarModal(id); }
 
-        function cerrarSiEsFondo(event, id) {
-            if (event.target.id === id) {
-                cerrarModal(id);
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
             }
-        }
+        });
 
         function abrirInscripcionJuego(nombreJuego) {
             document.getElementById('juego').value = nombreJuego;
             document.getElementById('mensajeExito').style.display = 'none';
+            actualizarCamposInscripcion();
             abrirModal('modalInscripcion');
         }
 
+        function actualizarCamposInscripcion() {
+            const juego = document.getElementById('juego').value;
+            const tipoSelect = document.getElementById('tipoParticipacion');
+
+            if (juego === 'FORTNITE' || juego === 'EA SPORTS FC 27') {
+                tipoSelect.value = 'individual';
+                tipoSelect.disabled = true;
+            } else {
+                tipoSelect.disabled = false;
+                if (!tipoSelect.value) tipoSelect.value = 'equipo';
+            }
+
+            const esIndividual = tipoSelect.value === 'individual';
+            document.getElementById('grupoEquipo').classList.toggle('hidden', esIndividual);
+            document.getElementById('grupoIntegrantes').classList.toggle('hidden', esIndividual);
+            document.getElementById('nombreEquipo').required = !esIndividual;
+            document.getElementById('integrantes').required = !esIndividual;
+        }
+
+        document.getElementById('juego').addEventListener('change', actualizarCamposInscripcion);
+
         function enviarInscripcion(event) {
             event.preventDefault();
+            const correoInstitucional = document.getElementById('correo').value.trim();
+            const dominiosPermitidos = /^[^\s@]+@(virginiogomez|udec|ucsc|unab|duoc)\.cl$/i;
+
+            if (!dominiosPermitidos.test(correoInstitucional)) {
+                alert('Solo se permiten correos institucionales de: @virginiogomez.cl, @udec.cl, @ucsc.cl, @unab.cl o @duoc.cl');
+                document.getElementById('correo').focus();
+                return;
+            }
+            const tipo = document.getElementById('tipoParticipacion').value;
             const juego = document.getElementById('juego').value;
-            const sede = document.getElementById('sede').value;
-            const equipo = document.getElementById('equipo').value;
+            const capitan = document.getElementById('capitan').value.trim();
+            const nombreEquipo = document.getElementById('nombreEquipo').value.trim();
+            const participante = tipo === 'equipo' ? nombreEquipo : capitan;
 
-            const boxExito = document.getElementById('mensajeExito');
-            boxExito.innerHTML = `<strong>¡Inscripción registrada con éxito!</strong><br>Equipo <b>${equipo}</b> (Sede ${sede}) inscrito en <b>${juego}</b>.`;
-            boxExito.style.display = 'block';
+            const registro = {
+                tipo,
+                juego,
+                institucion: document.getElementById('institucion').value.trim(),
+                participante,
+                responsable: capitan,
+                correo: correoInstitucional,
+                idJuego: document.getElementById('identificador').value.trim(),
+                integrantes: tipo === 'equipo' ? document.getElementById('integrantes').value.trim() : '',
+                fechaRegistro: new Date().toLocaleString('es-CL')
+            };
+            const registros = JSON.parse(localStorage.getItem('ipvg_inscripciones') || '[]');
+            registros.push(registro);
+            localStorage.setItem('ipvg_inscripciones', JSON.stringify(registros));
 
+            const box = document.getElementById('mensajeExito');
+            box.innerHTML = `<strong>¡Inscripción registrada!</strong><br>${tipo === 'equipo' ? 'Equipo' : 'Jugador'} <b>${escaparHTML(participante)}</b> registrado en <b>${escaparHTML(juego)}</b>.<br>Esta demostración guardó el registro en este navegador.`;
+            box.style.display = 'block';
             document.getElementById('formInscripcion').reset();
+            document.getElementById('tipoParticipacion').disabled = false;
+            actualizarCamposInscripcion();
         }
-    </script>
 
+        function abrirInscripcionesGuardadas() {
+            mostrarInscritos();
+            abrirModal('modalInscritos');
+        }
+
+        function mostrarInscritos() {
+            const registros = JSON.parse(localStorage.getItem('ipvg_inscripciones') || '[]');
+            const contenedor = document.getElementById('listaInscritos');
+            if (!registros.length) {
+                contenedor.innerHTML = '<p style="color:#cbd5e1">Todavía no hay inscripciones guardadas en este navegador.</p>';
+                return;
+            }
+            contenedor.innerHTML = registros.map(r => `
+                <div class="inbox-item">
+                    <strong>${escaparHTML(r.juego)} — ${escaparHTML(r.participante)}</strong>
+                    <p>Responsable: ${escaparHTML(r.responsable)} · ID: ${escaparHTML(r.idJuego)}</p>
+                    <small>${escaparHTML(r.institucion)} · ${escaparHTML(r.correo)}<br>${escaparHTML(r.fechaRegistro)}</small>
+                </div>`).join('');
+        }
+
+        function limpiarInscritos() {
+            if (confirm('¿Seguro que deseas vaciar los registros de inscripción guardados en este navegador?')) {
+                localStorage.removeItem('ipvg_inscripciones');
+                mostrarInscritos();
+            }
+        }
+
+        function enviarConsulta(event) {
+            event.preventDefault();
+            const consulta = {
+                nombre: document.getElementById('nombreConsulta').value.trim(),
+                correo: document.getElementById('correoConsulta').value.trim(),
+                tema: document.getElementById('temaConsulta').value,
+                mensaje: document.getElementById('mensajeConsulta').value.trim(),
+                fecha: new Date().toLocaleString('es-CL')
+            };
+            const consultas = JSON.parse(localStorage.getItem('ipvg_consultas') || '[]');
+            consultas.unshift(consulta);
+            localStorage.setItem('ipvg_consultas', JSON.stringify(consultas));
+
+            document.getElementById('mensajeConsultaExito').innerHTML =
+                '<strong>¡Consulta guardada!</strong><br>Se agregó a la bandeja de este navegador.';
+            document.getElementById('mensajeConsultaExito').style.display = 'block';
+
+            if (CORREO_ADMIN !== "TU_CORREO_GMAIL@gmail.com") {
+                const asunto = encodeURIComponent('Consulta IPVG Gaming: ' + consulta.tema);
+                const cuerpo = encodeURIComponent(
+                    'Nombre: ' + consulta.nombre + '\nCorreo: ' + consulta.correo +
+                    '\nTema: ' + consulta.tema + '\n\nConsulta:\n' + consulta.mensaje
+                );
+                window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' +
+                    encodeURIComponent(CORREO_ADMIN) + '&su=' + asunto + '&body=' + cuerpo, '_blank');
+            }
+            document.getElementById('formConsulta').reset();
+        }
+
+        function abrirBandeja() {
+            mostrarConsultas();
+            abrirModal('modalConsultas');
+        }
+
+        function mostrarConsultas() {
+            const consultas = JSON.parse(localStorage.getItem('ipvg_consultas') || '[]');
+            const contenedor = document.getElementById('listaConsultas');
+            if (!consultas.length) {
+                contenedor.innerHTML = '<p style="color:#cbd5e1">Todavía no hay consultas guardadas en este navegador.</p>';
+                return;
+            }
+            contenedor.innerHTML = consultas.map(c => `
+                <div class="inbox-item">
+                    <strong>${escaparHTML(c.tema)}</strong>
+                    <p>${escaparHTML(c.mensaje)}</p>
+                    <small>De: ${escaparHTML(c.nombre)} · ${escaparHTML(c.correo)}<br>${escaparHTML(c.fecha)}</small>
+                </div>`).join('');
+        }
+
+        function limpiarConsultas() {
+            if (confirm('¿Seguro que deseas vaciar la bandeja de consultas de este navegador?')) {
+                localStorage.removeItem('ipvg_consultas');
+                mostrarConsultas();
+            }
+        }
+
+        function escaparHTML(texto) {
+            return String(texto).replace(/[&<>"']/g, caracter => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[caracter]));
+        }
+
+        actualizarCamposInscripcion();
+    </script>
 </body>
 </html>
